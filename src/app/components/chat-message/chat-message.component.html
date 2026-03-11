@@ -1,0 +1,32 @@
+<div 
+  class="flex gap-4 p-6 transition-all duration-300 animate-slide-up"
+  [ngClass]="isAssistant() ? 'bg-background' : 'bg-muted/30'"
+>
+  <!-- Avatar -->
+  <div 
+    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg shadow-sm"
+    [ngClass]="isAssistant() ? 'bg-gradient-primary' : 'bg-secondary'"
+  >
+    @if (isAssistant()) {
+      <lucide-angular [img]="ScaleIcon" class="h-6 w-6 text-white"></lucide-angular>
+    } @else {
+      <lucide-angular [img]="UserIcon" class="h-6 w-6 text-foreground"></lucide-angular>
+    }
+  </div>
+
+  <!-- Content -->
+  <div class="flex-1 space-y-2 overflow-hidden">
+    <p class="text-sm font-semibold">
+      @if (isAssistant()) {
+        Assistente Jurídico
+      } @else {
+        Você
+      }
+    </p>
+    
+    <div 
+      class="prose prose-sm dark:prose-invert max-w-none prose-p:leading-relaxed prose-pre:bg-muted prose-pre:border"
+      [innerHTML]="formattedContent()"
+    ></div>
+  </div>
+</div>

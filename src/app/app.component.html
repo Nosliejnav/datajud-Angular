@@ -1,0 +1,136 @@
+<div class="min-h-screen bg-gradient-to-br from-background via-secondary/20 to-background transition-colors duration-300 text-foreground">
+  <!-- Header -->
+  <header class="border-b bg-card/50 backdrop-blur-sm sticky top-0 z-10 shadow-soft">
+    <div class="container mx-auto px-4 py-4">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-primary shadow-sm">
+            <lucide-angular [img]="ScaleIcon" class="h-6 w-6 text-white"></lucide-angular>
+          </div>
+          <div>
+            <h1 class="text-xl font-bold bg-gradient-primary bg-clip-text text-transparent">
+              Assistente Jurídico
+            </h1>
+            <p class="text-xs text-muted-foreground">
+              Consulta de processos via Chat
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            (click)="handleReset()"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            title="Início"
+          >
+            <lucide-angular [img]="HomeIcon" class="h-4 w-4"></lucide-angular>
+          </button>
+          <button
+            (click)="toggleTheme()"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            title="Alternar Tema"
+          >
+            @if (isDarkMode()) {
+              <lucide-angular [img]="SunIcon" class="h-4 w-4"></lucide-angular>
+            } @else {
+              <lucide-angular [img]="MoonIcon" class="h-4 w-4"></lucide-angular>
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-6 max-w-4xl">
+    <div class="rounded-xl border bg-card text-card-foreground flex flex-col h-[calc(100vh-140px)] shadow-medium overflow-hidden relative">
+      <!-- Messages Area -->
+      <div class="flex-1 overflow-y-auto">
+        @if (messages().length === 0) {
+          <div class="flex flex-col items-center justify-center h-full p-8 text-center animate-fade-in">
+            <div class="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-primary mb-6 shadow-medium hover:scale-105 transition-transform duration-300">
+              <lucide-angular [img]="ScaleIcon" class="h-10 w-10 text-white"></lucide-angular>
+            </div>
+            <h2 class="text-2xl font-bold mb-2 tracking-tight">Bem-vindo ao DataJud Prompt</h2>
+            <p class="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-3 bg-secondary/80 px-3 py-1 rounded-full border border-border/50">
+              Base Nacional de Dados do Poder Judiciário
+            </p>
+            <p class="text-muted-foreground max-w-md mb-8 leading-relaxed">
+              Consulte processos judiciais de forma rápida e inteligente. Digite o número do
+              processo ou faça perguntas sobre dúvidas específicas.
+            </p>
+            
+            <div class="grid sm:grid-cols-2 gap-4 w-full max-w-2xl">
+              <div
+                class="rounded-xl border bg-secondary/20 p-5 cursor-pointer hover:shadow-md hover:bg-secondary/40 hover:border-primary/20 transition-all duration-300 hover:-translate-y-1 group"
+                (click)="handleSendMessage('Como faço para consultar um processo?')"
+              >
+                <div class="flex items-center gap-3 mb-2">
+                  <div class="p-2 rounded-lg bg-background shadow-sm group-hover:scale-110 transition-transform">
+                    <lucide-angular [img]="ScaleIcon" class="h-4 w-4 text-primary"></lucide-angular>
+                  </div>
+                  <h3 class="font-semibold">Como consultar</h3>
+                </div>
+                <p class="text-sm text-muted-foreground text-left">
+                  Aprenda a buscar informações de qualquer tribunal do país apenas informando os dados.
+                </p>
+              </div>
+              
+              <div
+                class="rounded-xl border bg-secondary/20 p-5 cursor-pointer hover:shadow-md hover:bg-secondary/40 hover:border-primary/20 transition-all duration-300 hover:-translate-y-1 group"
+                (click)="handleSendMessage('Quais informações você pode me fornecer sobre processos?')"
+              >
+                <div class="flex items-center gap-3 mb-2">
+                  <div class="p-2 rounded-lg bg-background shadow-sm group-hover:scale-110 transition-transform">
+                    <lucide-angular [img]="ScaleIcon" class="h-4 w-4 text-primary"></lucide-angular>
+                  </div>
+                  <h3 class="font-semibold">Informações</h3>
+                </div>
+                <p class="text-sm text-muted-foreground text-left">
+                  Descubra quais dados da base pública posso analisar, extrair e resumir para você.
+                </p>
+              </div>
+            </div>
+          </div>
+        } @else {
+          <div class="divide-y divide-border/50">
+            @for (message of messages(); track $index) {
+              <app-chat-message 
+                [role]="message.role" 
+                [content]="message.content" 
+              />
+            }
+            
+            @if (isLoading()) {
+              <div class="flex gap-4 p-6 bg-background animate-fade-in">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground border shadow-sm relative overflow-hidden">
+                  <lucide-angular [img]="Loader2Icon" class="h-5 w-5 animate-spin relative z-10"></lucide-angular>
+                  <div class="absolute inset-0 bg-primary/10 animate-pulse"></div>
+                </div>
+                <div class="flex-1">
+                  <p class="text-sm font-semibold mb-2">Assistente Jurídico</p>
+                  <div class="flex gap-1.5 mt-2">
+                    <div class="h-2 w-2 rounded-full bg-primary/70 animate-bounce" style="animation-duration: 1s; animation-delay: 0s;"></div>
+                    <div class="h-2 w-2 rounded-full bg-primary/70 animate-bounce" style="animation-duration: 1s; animation-delay: 0.2s;"></div>
+                    <div class="h-2 w-2 rounded-full bg-primary/70 animate-bounce" style="animation-duration: 1s; animation-delay: 0.4s;"></div>
+                  </div>
+                </div>
+              </div>
+            }
+            <div #messagesEnd></div>
+          </div>
+        }
+      </div>
+
+      <!-- Input Area -->
+      <div class="border-t bg-card/80 backdrop-blur-sm p-4 sticky bottom-0 z-10">
+        <app-chat-input 
+          [disabled]="isLoading()" 
+          (send)="handleSendMessage($event)" 
+        />
+        <p class="text-[10px] text-center text-muted-foreground mt-3 uppercase tracking-wider font-medium">
+          A IA pode cometer erros. Verifique informações importantes ligadas aos processos.
+        </p>
+      </div>
+    </div>
+  </main>
+</div>
